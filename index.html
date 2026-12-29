@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Auto Detailing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+
+    <header>
+        <div class="logo">
+            APEX <span>AUTO</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-button" href="#contact">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Your car. Elevated.</h1>
+        <p>Professional auto detailing. Exceptional results.</p>
+        <a class="button" href="#services">View Our Services</a>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <div class="services-grid">
+
+            <div class="service">
+                <img src="interior.jpg" alt="Car interior">
+                <h3>Interior Detail</h3>
+                <p>$100</p>
+                <span>Deep cleaning and interior restoration.</span>
+            </div>
+
+            <div class="service">
+                <img src="exterior.jpg" alt="Car exterior">
+                <h3>Exterior Detail</h3>
+                <p>$100</p>
+                <span>Premium wash and exterior protection.</span>
+            </div>
+
+            <div class="service">
+                <img src="full.jpg" alt="Fully detailed car">
+                <h3>Full Detail</h3>
+                <p>$175</p>
+                <span>Complete interior and exterior care.</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRICE CALCULATOR -->
+
+    <section id="pricing">
+
+        <h2>Build Your Detail</h2>
+        <p>Customize your package and get an instant estimate.</p>
+
+        <div class="calculator">
+
+            <label for="package">Choose Your Package</label>
+
+            <select id="package" onchange="calculateTotal()">
+                <option value="interior" data-price="100">
+                    Interior Detail - $100
+                </option>
+
+                <option value="exterior" data-price="100">
+                    Exterior Detail - $100
+                </option>
+
+                <option value="full" data-price="175" selected>
+                    Full Detail - $175
+                </option>
+            </select>
+
+            <h3>Optional Extras</h3>
+
+            <label class="extra">
+                <input type="checkbox"
+                       value="25"
+                       data-name="Pet hair removal"
+                       onchange="calculateTotal()">
+                <span>Pet Hair Removal</span>
+                <strong>+$25</strong>
+            </label>
+
+            <label class="extra">
+                <input type="checkbox"
+                       value="30"
+                       data-name="Leather conditioning"
+                       onchange="calculateTotal()">
+                <span>Leather Conditioning</span>
+                <strong>+$30</strong>
+            </label>
+
+            <label class="extra">
+                <input type="checkbox"
+                       value="40"
+                       data-name="Engine bay cleaning"
+                       onchange="calculateTotal()">
+                <span>Engine Bay Cleaning</span>
+                <strong>+$40</strong>
+            </label>
+
+            <label class="extra">
+                <input type="checkbox"
+                       value="50"
+                       data-name="Premium wax"
+                       onchange="calculateTotal()">
+                <span>Premium Wax</span>
+                <strong>+$50</strong>
+            </label>
+
+            <div class="price-summary">
+
+                <p>Estimated Total</p>
+
+                <h3 id="total-price" aria-live="polite">
+                    $175.00
+                </h3>
+
+                <span>Final pricing may vary by vehicle condition.</span>
+
+            </div>
+
+            <button type="button"
+                    class="calculator-button"
+                    onclick="bookPackage()">
+                Book This Package
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- BOOKING FORM -->
+
+    <section id="contact">
+
+        <h2>Book Your Detail</h2>
+        <p>Give your car the care it deserves.</p>
+        <p class="demo-note">
+            Portfolio demo - no real appointments are booked.
+        </p>
+
+        <form class="booking-form"
+              onsubmit="submitBooking(event)">
+
+            <label for="name">Full Name</label>
+            <input id="name" type="text"
+                   placeholder="Your name" required>
+
+            <label for="email">Email Address</label>
+            <input id="email" type="email"
+                   placeholder="Your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel"
+                   placeholder="Your phone number" required>
+
+            <label for="service">Select Service</label>
+
+            <select id="service" required
+                    onchange="clearEstimate()">
+
+                <option value="">Choose a service</option>
+
+                <option value="interior">
+                    Interior Detail - $100
+                </option>
+
+                <option value="exterior">
+                    Exterior Detail - $100
+                </option>
+
+                <option value="full">
+                    Full Detail - $175
+                </option>
+
+            </select>
+
+            <label for="date">Preferred Date</label>
+            <input id="date" type="date" required>
+
+            <div id="booking-estimate" hidden></div>
+
+            <button type="submit">
+                Request Appointment
+            </button>
+
+            <p id="confirmation" role="status" hidden>
+                Demo request completed! No appointment was sent.
+            </p>
+
+        </form>
+
+    </section>
+
+    <footer>
+
+        <div class="logo">
+            APEX <span>AUTO</span>
+        </div>
+
+        <p>Professional Auto Detailing</p>
+        <p>Portfolio Demo Website</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Calculate the estimated price
+
+        function calculateTotal() {
+
+            const packageSelect =
+                document.getElementById("package");
+
+            const selectedPackage =
+                packageSelect.options[packageSelect.selectedIndex];
+
+            let total = Number(selectedPackage.dataset.price);
+
+            const extras =
+                document.querySelectorAll(".extra input:checked");
+
+            extras.forEach(function(extra) {
+                total += Number(extra.value);
+            });
+
+            document.getElementById("total-price").textContent =
+                "$" + total.toFixed(2);
+
+            return total;
+        }
+
+
+        // Transfer the package to the booking form
+
+        function bookPackage() {
+
+            const selectedPackage =
+                document.getElementById("package").value;
+
+            document.getElementById("service").value =
+                selectedPackage;
+
+            const total = calculateTotal();
+
+            const extras =
+                document.querySelectorAll(".extra input:checked");
+
+            const extraNames = [];
+
+            extras.forEach(function(extra) {
+                extraNames.push(extra.dataset.name);
+            });
+
+            const estimate =
+                document.getElementById("booking-estimate");
+
+            estimate.textContent =
+                "Estimated total: $" + total.toFixed(2) +
+                " | Extras: " +
+                (extraNames.join(", ") || "None");
+
+            estimate.hidden = false;
+
+            document.getElementById("confirmation").hidden = true;
+
+            document.getElementById("contact").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+
+        // Clear the old estimate if the booking service changes
+
+        function clearEstimate() {
+
+            document.getElementById("booking-estimate").hidden = true;
+
+        }
+
+
+        // Display booking confirmation
+
+        function submitBooking(event) {
+
+            event.preventDefault();
+
+            document.getElementById("confirmation").hidden = false;
+
+            document.getElementById("booking-estimate").hidden = true;
+
+            event.target.reset();
+
+        }
+
+
+        // Calculate the starting price when the page loads
+
+        calculateTotal();
+
+    </script>
+
+</body>
+</html>
